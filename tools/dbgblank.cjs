@@ -1,7 +1,7 @@
 /* 诊断：为什么画面是白的 */
 const { chromium } = require('playwright-core');
 (async () => {
-  const b = await chromium.launch({ executablePath: 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe' });
+  const b = await chromium.launch({ executablePath: require('./chrome-path') });
   const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
   p.on('pageerror', e => console.log('PAGEERROR', e.message));
   await p.goto('http://127.0.0.1:8099/index.html?cb=' + Date.now());

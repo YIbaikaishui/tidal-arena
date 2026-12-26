@@ -25,7 +25,7 @@ function check(name, pass, detail) {
 
 (async () => {
   const b = await chromium.launch({
-    executablePath: 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe',
+    executablePath: require('./chrome-path'),
   });
   const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
   const errs = [];

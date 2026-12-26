@@ -1,6 +1,6 @@
 const { chromium } = require('playwright-core');
 (async () => {
-  const b = await chromium.launch({ executablePath: 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe', args: ['--use-gl=angle','--enable-unsafe-swiftshader'] });
+  const b = await chromium.launch({ executablePath: require('./chrome-path'), args: ['--use-gl=angle','--enable-unsafe-swiftshader'] });
   const p = await b.newPage({ viewport: { width: 1400, height: 860 } });
   const errs = [];
   p.on('console', m => { if (m.type()==='error') errs.push('ERR '+m.text()); });

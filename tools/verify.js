@@ -3,8 +3,8 @@ const { chromium } = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
 
-const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
-const ROOT = 'D:/Desktop/世界杯3d';
+const CHROME = require('./chrome-path');
+const ROOT = path.resolve(__dirname, '..');
 const URL = 'http://127.0.0.1:8099/index.html';
 const OUT = path.join(ROOT, 'tools/shots');
 

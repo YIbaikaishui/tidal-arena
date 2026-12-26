@@ -1,6 +1,6 @@
 /* 几何自检：检查屋盖/看台核心几何的高度分布与法向一致性 */
 const { chromium } = require('playwright-core');
-const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
+const CHROME = require('./chrome-path');
 (async () => {
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--use-gl=angle', '--use-angle=d3d11'] });
   const page = await browser.newPage({ viewport: { width: 600, height: 400 } });

@@ -1,8 +1,8 @@
 # 潮汐场 TIDAL ARENA —— 方案重建规格书（v3）
 
 > 本文件是**唯一设计契约**。所有并行工作都必须遵守本文件定义的造型语言、模块边界与 API。
-> 项目根目录：`D:\Desktop\世界杯3d`。静态服务已由用户启动：**http://127.0.0.1:8099**（勿自行起服务）。
-> 浏览器（Playwright）路径：`C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe`
+> 项目根目录：本仓库根目录。静态服务请自行启动：**http://127.0.0.1:8099**（例如 `node tools/serve.cjs 8099`）。
+> 浏览器（Playwright）路径：`<path-to-chromium>`（可用环境变量 `CHROME_PATH` 指定；`tools/chrome-path.js` 会自动查找）
 > 测试脚本放在 `tools/`，截图输出到 `tools/shots/`。
 
 ---
@@ -217,7 +217,7 @@ HUD 只通过 `window.__game` + `document.addEventListener('game:changed')` 读�
 ## 5. 测试协议
 
 ```powershell
-cd D:\Desktop\世界杯3d\tools
+cd tools
 node audit.cjs              # 全量：控制台错误 / fps / 各模式截图 → tools/audit/
 node audit2.cjs             # v3 终验：容量同源 / 目标闭环 / 调度台 / 疏散 / 性能 → tools/audit2/
 node evac_test.cjs          # 疏散策略验收（实测 68.8s / S / 任务 m5 达成）

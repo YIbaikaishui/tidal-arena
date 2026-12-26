@@ -27,7 +27,7 @@ const PANEL_SEL = [
 async function run() {
   if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
   const browser = await chromium.launch({
-    executablePath: 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe',
+    executablePath: require('./chrome-path'),
   });
   const report = [];
 

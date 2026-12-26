@@ -10,7 +10,7 @@ const path = require('path');
 const fs = require('fs');
 
 const URL = 'http://127.0.0.1:8099/index.html';
-const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
+const CHROME = require('./chrome-path');
 const OUT = path.join(__dirname, 'v4');
 const only = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7);
 const want = (k) => !only || only.split(',').includes(k);

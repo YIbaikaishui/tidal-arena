@@ -1,6 +1,6 @@
 /* 探针：复现 audit2 的 m1 漫游流程，逐帧记录玩家位置 / 过渡 / 自动巡游状态 */
 const { chromium } = require('playwright-core');
-const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
+const CHROME = require('./chrome-path');
 
 (async () => {
   const b = await chromium.launch({ executablePath: CHROME });

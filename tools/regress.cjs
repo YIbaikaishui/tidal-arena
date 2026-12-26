@@ -2,7 +2,7 @@
 const { chromium } = require('playwright-core');
 const path = require('path');
 const fs = require('fs');
-const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
+const CHROME = require('./chrome-path');
 const OUT = path.join(__dirname, 'shots');
 if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
 

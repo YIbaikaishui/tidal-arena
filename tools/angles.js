@@ -1,7 +1,7 @@
 /* 多角度无 UI 场景检查 */
 const { chromium } = require('playwright-core');
-const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
-const OUT = 'D:/Desktop/世界杯3d/tools/shots';
+const CHROME = require('./chrome-path');
+const OUT = require('path').join(__dirname, 'shots');
 const views = [
   ['pitch', [0, 6, 0], 120, 0.02, 0.10],
   ['tier', [0, 14, 40], 70, 1.02, 0.22],

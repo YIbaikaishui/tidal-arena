@@ -14,7 +14,7 @@
 ## 0. 运行方式（**改代码后必须重新打包**）
 
 ```powershell
-cd D:\Desktop\世界杯3d\tools
+cd tools
 node bundle.cjs          # src/boot.js → src/bundle.js（esbuild，~0.7s）
 node v4_probe.cjs        # 全量验收（~90s），产出 tools/v4/check.json + 截图
 ```
@@ -252,7 +252,7 @@ node v4_probe.cjs        # 全量验收（~90s），产出 tools/v4/check.json +
 **任何改动 `src/lib/sections.js` / `rings.js` / `walk.js` 之后，必须同步副本**：
 
 ```powershell
-cd D:\Desktop\世界杯3d
+cd <repo-root>
 Copy-Item src\lib\sections.js src\world\sections.js -Force
 Copy-Item src\lib\rings.js    src\world\rings.js    -Force
 Copy-Item src\lib\walk.js     src\world\walkr.js    -Force

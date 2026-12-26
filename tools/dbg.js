@@ -1,7 +1,7 @@
 /* 调试图：无 UI 叠加，直接看 3D 场景本体 */
 const { chromium } = require('playwright-core');
-const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
-const OUT = 'D:/Desktop/世界杯3d/tools/shots';
+const CHROME = require('./chrome-path');
+const OUT = require('path').join(__dirname, 'shots');
 
 (async () => {
   const browser = await chromium.launch({ executablePath: CHROME, args: ['--use-gl=angle', '--use-angle=d3d11', '--ignore-gpu-blocklist'] });

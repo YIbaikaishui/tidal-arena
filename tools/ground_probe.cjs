@@ -1,6 +1,6 @@
 /* 探针：检查 locate/groundAt 在广场与环廊带的取值是否自洽 */
 const { chromium } = require('playwright-core');
-const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
+const CHROME = require('./chrome-path');
 
 (async () => {
   const b = await chromium.launch({ executablePath: CHROME });

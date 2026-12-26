@@ -24,10 +24,7 @@ const { chromium } = require('playwright-core');
 
 const ROOT = path.resolve(__dirname, '..');
 const HEADED = process.argv.includes('--headed');
-const CHROME = process.env.CHROME_PATH || [
-  'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe',
-  'C:/Program Files/Google/Chrome/Application/chrome.exe',
-].find((p) => fs.existsSync(p));
+const CHROME = require('./chrome-path');
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

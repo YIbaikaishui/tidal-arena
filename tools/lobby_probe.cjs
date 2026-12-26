@@ -1,6 +1,6 @@
 /* 探针：模拟按键行走，验证主入口券洞是否真的能走进去（门厅空腔） */
 const { chromium } = require('playwright-core');
-const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
+const CHROME = require('./chrome-path');
 
 (async () => {
   const b = await chromium.launch({ executablePath: CHROME });
@@ -47,7 +47,7 @@ const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-
     current: window.__objectives?.current?.name,
   }));
   console.log('missions', JSON.stringify(M));
-  await p.screenshot({ path: 'D:/Desktop/世界杯3d/tools/audit2/_lobby.png' });
+  await p.screenshot({ path: require('path').join(__dirname, 'audit2', '_lobby.png') });
   console.log('ERR', JSON.stringify(errs));
   await b.close();
 })().catch((e) => { console.error('FATAL', e); process.exit(1); });

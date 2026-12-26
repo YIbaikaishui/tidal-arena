@@ -1,6 +1,6 @@
 const { chromium } = require('playwright-core');
 (async () => {
-  const b = await chromium.launch({ executablePath: 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe' });
+  const b = await chromium.launch({ executablePath: require('./chrome-path') });
   const p = await b.newPage();
   p.on('pageerror', e => console.log('PAGE', e.message, '\n', (e.stack||'').split('\n').slice(0,4).join('\n')));
   p.on('response', r => { if (r.status()>=400) console.log('HTTP', r.status(), r.url()); });

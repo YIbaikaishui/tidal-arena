@@ -9,7 +9,7 @@ const path = require('path');
 const fs = require('fs');
 const OUT = path.join(__dirname, 'audit2');
 fs.mkdirSync(OUT, { recursive: true });
-const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
+const CHROME = require('./chrome-path');
 
 (async () => {
   const b = await chromium.launch({ executablePath: CHROME });

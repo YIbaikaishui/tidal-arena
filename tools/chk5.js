@@ -1,5 +1,5 @@
 const { chromium } = require('playwright-core');
-const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
+const CHROME = require('./chrome-path');
 (async () => {
   const b = await chromium.launch({ executablePath: CHROME });
   const pg = await b.newPage();

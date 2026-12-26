@@ -1,6 +1,6 @@
 const { chromium } = require('playwright-core');
 (async () => {
-  const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
+  const CHROME = require('./chrome-path');
   const b = await chromium.launch({ executablePath: CHROME });
   const pg = await b.newPage();
   pg.on('pageerror', e => console.log('PAGEERR', e.message));

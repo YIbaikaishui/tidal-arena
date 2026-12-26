@@ -271,7 +271,7 @@ m4 落在贴地的场边硬地（s = L1.s0 − 1.5，通道口）。
 ## 7. 复现方式
 
 ```powershell
-cd D:\Desktop\世界杯3d\tools
+cd tools
 node audit2.cjs        # 终验：一致性 / 闭环 / 表达模式 / 性能 + 截图
 node evac_test.cjs    # 疏散策略玩法验收
 node evac_sim.mjs --sweep   # 平衡离线仿真与参数扫描

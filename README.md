@@ -1,11 +1,20 @@
 # 潮汐场 TIDAL ARENA · 8 万人专业足球场三维演示
 
-**🌐 在线体验：https://yibaikaishui.github.io/tidal-arena/**
+### ▶ [**在线试玩：https://yibaikaishui.github.io/tidal-arena/**](https://yibaikaishui.github.io/tidal-arena/)
+
+无需安装、无需构建，浏览器打开即玩（桌面为主，移动端可用虚拟摇杆与触控视角）。
+技术栈：three.js（本地 vendor 内置，不走 CDN）+ 原生 ES Module + 纯静态托管，MIT 许可。
 
 [![潮汐场 TIDAL ARENA](docs/images/cover.jpg)](https://yibaikaishui.github.io/tidal-arena/)
 
+## 这是什么
+
 一个纯前端的 WebGL 三维足球场方案演示：8 万个真实生成的坐席、鞍面悬浮屋盖、四潮八柱、
 昼夜光照切换，外加一套可以真的玩的任务系统（漫游取物 → 疏散演练 → 收集徽章 → 建筑洞察）。
+
+- **看**：第一人称漫游、导览机位、照片模式、昼夜/黄昏光照切换
+- **玩**：跟着光柱完成目标、用 10 组人力调度 12 个出口做疏散演练、收集 5 枚建筑徽章
+- **稳**：默认轻量模式，核显 / 老笔记本也能流畅查看；内置性能诊断面板
 
 > ⚠️ 第一次打开会编译大量着色器，加载页停留几秒是正常的。
 
@@ -32,9 +41,18 @@
 左侧「疏散」面板可用 10 组人力调度 12 个出口，把全馆观众送出；
 5 枚建筑徽章散落在广场 / 门厅 / 环廊 / 中圈，收集后会解锁黄昏光照、滤镜与建筑洞察图鉴。
 
+移动端：左下虚拟摇杆移动，右侧屏幕拖动转视角，其余按钮同桌面。
+
+## 技术栈
+
+- **three.js r160+**：内置在 `vendor/`（含 EffectComposer / UnrealBloomPass 等 addons），不走 CDN，可离线运行
+- **原生 ES Module**：`index.html` 通过 importmap 加载 `src/bundle.js`；源码按 `src/lib` `src/scenes` `src/game` 分层
+- **纯静态**：无后端、无运行时依赖，直接托管在 GitHub Pages（`.nojekyll` 保证 `_` 开头路径不被 Jekyll 过滤）
+- **构建（仅开发需要）**：esbuild 把 `src/boot.js` 打成单文件 `src/bundle.js`，见下文
+
 ## 本地运行
 
-没有构建步骤，任意静态服务器即可（**不能**用 `file://` 直接打开，ES 模块会被 CORS 拦死）：
+任意静态服务器即可（**不能**用 `file://` 直接打开，ES 模块会被 CORS 拦死）：
 
 ```bash
 node tools/serve.cjs 8099     # 项目自带的零依赖静态服务器
@@ -77,8 +95,10 @@ node bundle.cjs --watch   # 或开发时常驻监听
 - 设置面板可开**省电模式**（渲染分辨率减半 + 关泛光 + 关阴影投影，60fps 上限内实测帧率约 +30%）
 - URL 参数 `?perf=1` / `?perf=0` 可强制切换档位
 - 测量脚本：`cd tools && node perf_bench.cjs`
+  探针脚本需要本机 Chromium/Chrome：`tools/chrome-path.js` 会自动查找，也可用环境变量 `CHROME_PATH` 指定
 - 详细数据与下一步优化项见 [docs/PERF.md](docs/PERF.md)
 
 ## 许可
 
-仅供演示与学习使用。three.js 遵循其 MIT 许可（见 `vendor/`）。
+本项目以 [MIT 许可证](LICENSE) 开源，Copyright (c) 2026 YIbaikaishui。
+内置的 three.js（`vendor/`）遵循其自身 MIT 许可。

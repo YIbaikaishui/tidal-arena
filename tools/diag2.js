@@ -1,6 +1,6 @@
 const { chromium } = require('playwright-core');
 (async () => {
-  const CHROME = 'C:/Users/zhang/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe';
+  const CHROME = require('./chrome-path');
   const b = await chromium.launch({ executablePath: CHROME, args:['--use-gl=angle','--use-angle=d3d11'] });
   const pg = await b.newPage({ viewport: { width: 1000, height: 640 } });
   await pg.goto('http://127.0.0.1:8099/index.html', { waitUntil: 'load' });
